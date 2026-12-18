@@ -67,7 +67,7 @@ export class AnthropicProvider implements AnalysisProvider {
   }
 
   async analyse(input: LetterRequest): Promise<AnalysisDraft> {
-    const content: Anthropic.MessageCreateParams["messages"][number]["content"] = [];
+    const content: Anthropic.ContentBlockParam[] = [];
     for (const image of input.images) {
       content.push({ type: "image", source: { type: "base64", media_type: image.mediaType, data: image.data } });
     }
