@@ -1,5 +1,5 @@
 import express, { type ErrorRequestHandler } from "express";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
 
 import { AnalysisDraftSchema, LetterRequestSchema, groundAnalysis, verifyGroundedAnalysis } from "../src/contracts.js";
@@ -9,7 +9,6 @@ export function createApp(provider: AnalysisProvider, options: { rateLimitEnable
   const app = express();
   app.disable("x-powered-by");
   app.use(helmet());
-  app.use(express.json({ limit: "18mb", strict: true }));
   if (options.rateLimitEnabled !== false) {
     app.use("/api", rateLimit({ windowMs: 10 * 60 * 1_000, limit: 20, standardHeaders: "draft-8", legacyHeaders: false }));
   }
@@ -17,7 +16,7 @@ export function createApp(provider: AnalysisProvider, options: { rateLimitEnable
   app.get("/api/health", (_request, response) => response.json({ ok: true }));
   app.get("/api/config", (_request, response) => response.json(provider.config));
 
-  app.post("/api/analyse", async (request, response, next) => {
+  app.post("/api/analyse", express.json({ limit: "18mb", strict: true }), async (request, response, next) => {
     const parsed = LetterRequestSchema.safeParse(request.body);
     if (!parsed.success) {
       response.status(400).json({ error: "The letter input was invalid or too large." });

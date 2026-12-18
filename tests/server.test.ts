@@ -26,6 +26,15 @@ class InvalidProvider implements AnalysisProvider {
 }
 
 describe("analysis API", () => {
+  it("counts malformed JSON against the API request budget", async () => {
+    const response = await request(createApp(new StubProvider()))
+      .post("/api/analyse")
+      .set("Content-Type", "application/json")
+      .send("{");
+    expect(response.status).toBe(400);
+    expect(response.headers.ratelimit).toBeDefined();
+  });
+
   it("discloses provider routing", async () => {
     const response = await request(createApp(new StubProvider(), { rateLimitEnabled: false })).get("/api/config");
     expect(response.body).toEqual({ provider: "mock", sendsDataToExternalProvider: false });
