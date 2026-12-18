@@ -5,7 +5,7 @@
   "description": "Evidence-bound prototype for understanding official UK letters.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
