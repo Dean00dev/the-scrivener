@@ -5,7 +5,7 @@
   "description": "Evidence-bound prototype for understanding official UK letters.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
@@ -21,7 +21,7 @@
     "@anthropic-ai/sdk": "1.21.0",
     "express": "5.3.0",
     "express-rate-limit": "8.7.6",
-    "helmet": "8.3.0",
+    "helmet": "9.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "4.6.7"
