@@ -18,7 +18,7 @@
     "check": "npm run build && npm test"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.21.0",
+    "@anthropic-ai/sdk": "1.24.0",
     "express": "5.3.0",
     "express-rate-limit": "8.7.6",
     "helmet": "9.0.0",
@@ -36,8 +36,8 @@
     "concurrently": "10.1.0",
     "supertest": "7.3.2",
     "tsx": "4.23.16",
-    "typescript": "7.0.2",
-    "vite": "8.4.3",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
     "vitest": "5.1.2"
   }
 }
